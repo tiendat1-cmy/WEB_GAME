@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: sam-loc-server
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build:server
+    startCommand: npm run start:server
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: CORS_ORIGIN
+        value: "*"
+      # Nếu muốn lưu lịch sử ván đấu vào PostgreSQL, gắn DATABASE_URL từ Render Postgres / Neon / Supabase:
+      # - key: DATABASE_URL
+      #   sync: false
